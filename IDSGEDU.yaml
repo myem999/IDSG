@@ -1,0 +1,229 @@
+mixed-port: 7890
+allow-lan: true
+mode: rule
+log-level: info
+ipv6: false
+
+dns:
+  enable: true
+  listen: 0.0.0.0:1053
+  enhanced-mode: fake-ip
+  nameserver:
+    - 1.1.1.1
+    - 8.8.8.8
+
+proxies:
+  # ================= ID =================
+  - name: "ID Amazon 🇮🇩"
+    type: vless
+    server: 104.17.3.81
+    port: 443
+    uuid: a482af53-b715-452a-9a8d-5316d8cfd4b9
+    cipher: none
+    tls: true
+    servername: tn1r.eu.cc
+    network: ws
+    ws-opts:
+      path: /id-amz
+      headers:
+        Host: tn1r.eu.cc
+
+  - name: "ID Telekomunikasi 🇮🇩"
+    type: vless
+    server: 104.17.3.81
+    port: 443
+    uuid: ceeb0513-2790-4791-ae57-e53c115a01b0
+    cipher: none
+    tls: true
+    servername: tn1r.eu.cc
+    network: ws
+    ws-opts:
+      path: /id-tksi
+      headers:
+        Host: tn1r.eu.cc
+
+  - name: "ID Pusatmedia 🇮🇩"
+    type: vless
+    server: 104.17.3.81
+    port: 443
+    uuid: 587df015-6c12-4516-b385-9a90ca305e54
+    cipher: none
+    tls: true
+    servername: tn1r.eu.cc
+    network: ws
+    ws-opts:
+      path: /id-pusat
+      headers:
+        Host: tn1r.eu.cc
+
+  # ================= SG =================
+  - name: "SG Amazon 🇸🇬"
+    type: vless
+    server: 104.17.3.81
+    port: 443
+    uuid: 1b704293-b12a-4d49-8acc-554c21c74654
+    cipher: none
+    tls: true
+    servername: tn1r.eu.cc
+    network: ws
+    ws-opts:
+      path: /sg-amz
+      headers:
+        Host: tn1r.eu.cc
+
+  - name: "SG DigitalOcean 🇸🇬"
+    type: vless
+    server: 104.17.3.81
+    port: 443
+    uuid: d889212c-275f-4c0d-8493-6ea3beca6271
+    cipher: none
+    tls: true
+    servername: tn1r.eu.cc
+    network: ws
+    ws-opts:
+      path: /sg-do
+      headers:
+        Host: tn1r.eu.cc
+
+  - name: "SG Google 🇸🇬"
+    type: vless
+    server: 104.17.3.81
+    port: 443
+    uuid: a3ddc880-274d-4a36-abd2-4f55ea63dd92
+    cipher: none
+    tls: true
+    servername: tn1r.eu.cc
+    network: ws
+    ws-opts:
+      path: /sg-gllc
+      headers:
+        Host: tn1r.eu.cc
+
+  - name: "SG Melbi 🇸🇬"
+    type: vless
+    server: 104.17.3.81
+    port: 443
+    uuid: 2446460f-08fa-4b4b-8b5e-db8ffcfb587c
+    cipher: none
+    tls: true
+    servername: tn1r.eu.cc
+    network: ws
+    ws-opts:
+      path: /sg-melbi
+      headers:
+        Host: tn1r.eu.cc
+
+  - name: "SG Microsoft 🇸🇬"
+    type: vless
+    server: 104.17.3.81
+    port: 443
+    uuid: 965894e5-9205-48e6-a7a8-d526a8fc39e4
+    cipher: none
+    tls: true
+    servername: tn1r.eu.cc
+    network: ws
+    ws-opts:
+      path: /sg-mc
+      headers:
+        Host: tn1r.eu.cc
+
+  - name: "SG Misaka 🇸🇬"
+    type: vless
+    server: 104.17.3.81
+    port: 443
+    uuid: 2b74eff4-a0e5-4bd9-a6a1-0fdfd41426b7
+    cipher: none
+    tls: true
+    servername: tn1r.eu.cc
+    network: ws
+    ws-opts:
+      path: /sg-msk
+      headers:
+        Host: tn1r.eu.cc
+
+  - name: "SG OVH 🇸🇬"
+    type: vless
+    server: 104.17.3.81
+    port: 443
+    uuid: 78c178b6-e046-4e67-a659-d703319c23f8
+    cipher: none
+    tls: true
+    servername: tn1r.eu.cc
+    network: ws
+    ws-opts:
+      path: /sg-ovh
+      headers:
+        Host: tn1r.eu.cc
+
+proxy-groups:
+  # ================= ID =================
+  - name: 🇮🇩 ID-AUTO
+    type: url-test
+    url: http://www.gstatic.com/generate_204
+    interval: 300
+    proxies:
+      - "ID Amazon 🇮🇩"
+      - "ID Telekomunikasi 🇮🇩"
+      - "ID Pusatmedia 🇮🇩"
+
+  - name: 🇮🇩 ID-BALANCE
+    type: load-balance
+    strategy: round-robin
+    proxies:
+      - "ID Amazon 🇮🇩"
+      - "ID Telekomunikasi 🇮🇩"
+      - "ID Pusatmedia 🇮🇩"
+
+  # ================= SG =================
+  - name: 🇸🇬 SG-AUTO
+    type: url-test
+    url: http://www.gstatic.com/generate_204
+    interval: 300
+    proxies:
+      - "SG Amazon 🇸🇬"
+      - "SG DigitalOcean 🇸🇬"
+      - "SG Google 🇸🇬"
+      - "SG Melbi 🇸🇬"
+      - "SG Microsoft 🇸🇬"
+      - "SG Misaka 🇸🇬"
+      - "SG OVH 🇸🇬"
+
+  - name: 🇸🇬 SG-BALANCE
+    type: load-balance
+    strategy: round-robin
+    proxies:
+      - "SG Amazon 🇸🇬"
+      - "SG DigitalOcean 🇸🇬"
+      - "SG Google 🇸🇬"
+      - "SG Melbi 🇸🇬"
+      - "SG Microsoft 🇸🇬"
+      - "SG Misaka 🇸🇬"
+      - "SG OVH 🇸🇬"
+
+  # ================= MIX =================
+  - name: ⚖️ AUTO-MIX
+    type: load-balance
+    strategy: round-robin
+    proxies:
+      - 🇸🇬 SG-BALANCE
+      - 🇮🇩 ID-BALANCE
+
+  - name: 🚀 SELECT
+    type: select
+    proxies:
+      - ⚖️ AUTO-MIX
+      - 🇸🇬 SG-AUTO
+      - 🇮🇩 ID-AUTO
+      - DIRECT
+
+rules:
+  - IP-CIDR,127.0.0.0/8,DIRECT
+  - IP-CIDR,10.0.0.0/8,DIRECT
+  - IP-CIDR,172.16.0.0/12,DIRECT
+  - IP-CIDR,192.168.0.0/16,DIRECT
+
+  # Indonesia → ID
+  - GEOIP,ID,🇮🇩 ID-AUTO
+
+  # Default → SG (lebih stabil global)
+  - MATCH,🇸🇬 SG-AUTO
